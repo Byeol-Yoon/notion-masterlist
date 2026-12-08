@@ -15,7 +15,7 @@ html, body {
   padding: 0 !important;
   height: fit-content !important;
   min-height: 0 !important;
-  background: transparent;
+  background: transparent !important;
 }
 
 body {
@@ -27,6 +27,7 @@ body {
 .character-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   margin: 0;
   padding: 2px;
@@ -44,6 +45,94 @@ body {
   white-space: nowrap;
 }
 
+/* ASTER */
+.aster .tag {
+  background: #E3E0EB;
+  color: #625575;
+}
+
+/* MERMAID TALES */
+.mermaid .tag {
+  background: #DCE6EC;
+  color: #405967;
+}
+
+/* IBASHO */
+.ibasho .tag {
+  background: #E4E9DB;
+  color: #53613D;
+}
+
+/* HYPNOS */
+.hypnos .tag {
+  background: #E8DDEB;
+  color: #674D70;
+}
+
+/* IDOLVERSE */
+.idolverse .tag {
+  background: #DDE3E9;
+  color: #46596D;
+}
+</style>
+</head>
+
+<body>
+
+<div id="character-tags"></div>
+
+<script>
+const characters = {
+
+  aster: {
+    style: "aster",
+    tags: [
+      "♜ Ravenclaw",
+      "✧ Encantamientos",
+      "⚡ Ex cazador",
+      "✦ Magia no verbal"
+    ]
+  },
+
+  mermaid: {
+    style: "mermaid",
+    tags: [
+      "♆ Sireno",
+      "Exiliado",
+      "♫ Canto hipnótico",
+      "Depredador"
+    ]
+  },
+
+  ibasho: {
+    style: "ibasho",
+    tags: [
+      "♡ Padre de Sunee",
+      "Ex idol",
+      "⌂ Habitación 07",
+      "Una nueva vida"
+    ]
+  },
+
+  hypnos: {
+    style: "hypnos",
+    tags: [
+      "☾ Dios del sueño",
+      "Orden Estigia",
+      "✿ Amapolas",
+      "Endimión"
+    ]
+  },
+
+  idolverse: {
+    style: "idolverse",
+    tags: [
+      "♫ Idol",
+      "JxW",
+      "Comeback",
+      "Vida privada"
+    ]
+  }
 
 };
 
