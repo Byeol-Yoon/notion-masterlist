@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  font-family: Arial, sans-serif;
+  background: transparent;
+}
+
+.character-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* PALETAS */
+
+.aster .tag {
+  background: #E3E0EB;
+  color: #625575;
+}
+
+.mermaid .tag {
+  background: #DCE6EC;
+  color: #405967;
+}
+
+.ibasho .tag {
+  background: #E4E9DB;
+  color: #53613D;
+}
+
+.hypnos .tag {
+  background: #E8DDEB;
+  color: #674D70;
+}
+
+.idolverse .tag {
+  background: #DDE3E9;
+  color: #46596D;
+}
+</style>
+</head>
+
+<body>
+
+<div id="character-tags"></div>
+
+<script>
+const characters = {
+
+  aster: {
+    style: "aster",
+    tags: [
+      "♜ Ravenclaw",
+      "✧ Encantamientos",
+      "⚡ Ex cazador",
+      "✦ Magia no verbal"
+    ]
+  },
+
+  mermaid: {
+    style: "mermaid",
+    tags: [
+      "♆ Sireno",
+      "Exiliado",
+      "♫ Canto hipnótico",
+      "Depredador"
+    ]
+  },
+
+  ibasho: {
+    style: "ibasho",
+    tags: [
+      "♡ Padre de Sunee",
+      "Ex idol",
+      "⌂ Habitación 07",
+      "Una nueva vida"
+    ]
+  },
+
+  hypnos: {
+    style: "hypnos",
+    tags: [
+      "☾ Dios del sueño",
+      "Orden Estigia",
+      "✿ Amapolas",
+      "Endimión"
+    ]
+  },
+
+  idolverse: {
+    style: "idolverse",
+    tags: [
+      "♫ Idol",
+      "JxW",
+      "Comeback",
+      "Vida privada"
+    ]
+  }
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const character = params.get("personaje");
+const data = characters[character];
+
+if (data) {
+  const container = document.getElementById("character-tags");
+  container.className = "character-tags " + data.style;
+
+  data.tags.forEach(tag => {
+    const chip = document.createElement("span");
+    chip.className = "tag";
+    chip.textContent = tag;
+    container.appendChild(chip);
+  });
+}
+</script>
+
+</body>
+</html>
